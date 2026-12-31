@@ -2,7 +2,7 @@
 
 Find a skin you care about. See what it actually sold for, how often it trades, and what sellers are asking across markets.
 
-[Open Karambid in your browser](https://karambid.formalhibiscus16384.chatgpt.site/?via=github) · [Get Karambid for Windows](https://github.com/paperlamp1337/Karambid/releases/latest)
+[Open Karambid in your browser](https://karambid.com/?via=github) · [Get Karambid for Windows](https://github.com/paperlamp1337/Karambid/releases/latest)
 
 ### Start in your browser
 

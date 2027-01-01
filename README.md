@@ -12,13 +12,15 @@ Browse without an account. [Check an inventory](https://karambid.com/?via=github
 
 Quit any old copy from the tray, then pick a file from the [latest release](https://github.com/paperlamp1337/Karambid/releases/latest).
 
-- **Setup (.msi)** installs for your Windows account. Open Karambid from Start.
-- **Portable (.zip)** works without installation. Extract both files and run **Karambid.exe**.
+- **Setup (.msi)** adds Karambid to Start. It checks GitHub at startup and installs verified updates on the next launch. You can turn this off in Settings.
+- **Portable (.zip)** updates manually. Extract both files and run **Karambid.exe**.
 
 For private items and CS2 Storage Units, open **Stash** and approve with Steam Guard. Storage is read-only. Move items in CS2.
 
 Closing the window keeps alerts running. Choose **Quit** in the tray to exit.
 
-Windows x64 · .NET Framework 4.8 · Edge WebView2. Both downloads are unsigned. Check the SHA-256 in the release notes. GitHub’s automatic source archives contain only this page.
+Windows x64 · .NET Framework 4.8 · Edge WebView2. Windows may show an unknown publisher warning. The first download has no Windows publisher signature. Check its SHA-256 against the release. Future automatic updates require a Karambid signature and a matching installer hash.
+
+GitHub’s automatic source archives contain only this page.
 
 Independent project. Not affiliated with Valve.

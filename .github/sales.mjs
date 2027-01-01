@@ -27,19 +27,43 @@ async function collect(app){
  console.log(app,data.length,'variants, provider cache age',age,'seconds');
  return {app,at,sourceAt:at-age,data};
 }
-const tables=[];
-for(const app of [730,252490])tables.push(await collect(app));
-if(process.env.GITHUB_ACTIONS==='true'&&process.env.CHECK_ONLY==='false'){
+const publishing=process.env.GITHUB_ACTIONS==='true'&&process.env.CHECK_ONLY==='false';
+async function publisherToken(){
  const idUrl=new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
  idUrl.searchParams.set('audience',endpoint);
  const {value}=await (await get(idUrl,{headers:{Authorization:'Bearer '+process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}})).json();
  if(!value)throw Error('Missing publisher identity');
  console.log('::add-mask::'+value);
- for(const table of tables){
-   const result=await (await get(endpoint+'?app='+table.app,{method:'POST',
-    headers:{Authorization:'Bearer '+value,'Content-Type':'application/octet-stream'},
-    body:gzipSync(JSON.stringify(table),{level:6})})).json();
-   if(result.at<table.at)throw Error('New table was not stored');
-   console.log(table.app,'verified',result.rows,'rows at',new Date(result.at*1000).toISOString());
+ return value;
+}
+
+// Different CDN edges can serve differently aged tables. Compare each game independently.
+async function update(app,token){
+ const table=await collect(app);
+ if(!publishing)return;
+ const r=await fetch(endpoint+'?app='+app,{method:'POST',redirect:'error',signal:AbortSignal.timeout(45000),
+   headers:{Authorization:'Bearer '+token,'Content-Type':'application/octet-stream'},
+   body:gzipSync(JSON.stringify(table),{level:6})});
+ if(r.status===409&&(await r.json()).error==='older'){
+   const stored=await (await get(origin+'/api/skinport?app='+app)).json();
+   if(stored.app===app&&stored.data?.length>=table.data.length*.90&&
+      (stored.sourceAt||stored.at)>=table.sourceAt-60){
+     console.log(app,'kept newer snapshot',new Date((stored.sourceAt||stored.at)*1000).toISOString());
+     return;
+   }
+   throw Error('Could not confirm newer snapshot');
+ }
+ if(!r.ok)throw Error('HTTP '+r.status+' from '+new URL(endpoint).hostname);
+ const result=await r.json();
+ if(result.at!==table.at||result.rows!==table.data.length)throw Error('New table was not stored');
+ console.log(app,'verified',result.rows,'rows at',new Date(result.at*1000).toISOString());
+}
+const token=publishing?await publisherToken():null;
+for(const app of [730,252490]){
+ try{await update(app,token)}
+ catch(e){
+  const message=String(e.message);
+  console.error(app,/^(HTTP [0-9]{3} from [\w.]+|[a-zA-Z ]{1,80})$/.test(message)?message:'Refresh failed');
+  process.exitCode=1;
  }
 }

@@ -6,7 +6,7 @@ Look up a skin, compare listings and see what it sold for. Track CS2, Rust and S
 
 ### In your browser
 
-Browse without an account. [Check an inventory](https://karambid.com/?via=github#/vault) with a public Steam link or sign in through Steam. The website only sees public items.
+Paste a Steam profile or inventory link to [check a public inventory](https://karambid.com/?via=github#/vault). No sign-in needed.
 
 ### On Windows
 

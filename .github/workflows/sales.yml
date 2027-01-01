@@ -1,0 +1,24 @@
+name: Public sales
+on:
+  workflow_dispatch:
+    inputs:
+      check_only:
+        description: Check Skinport coverage without publishing
+        type: boolean
+        default: true
+permissions:
+  contents: read
+  id-token: write
+concurrency: market-sales
+jobs:
+  collect:
+    if: github.repository == 'paperlamp1337/Karambid' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - run: node .github/sales.mjs
+        env:
+          CHECK_ONLY: ${{ inputs.check_only || false }}

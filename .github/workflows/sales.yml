@@ -1,5 +1,7 @@
 name: Public sales
 on:
+  schedule:
+    - cron: '13,33,53 * * * *'
   workflow_dispatch:
     inputs:
       check_only:

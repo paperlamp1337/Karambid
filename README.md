@@ -21,6 +21,6 @@ Closing the window keeps alerts running. Choose **Quit** in the tray to exit.
 
 Windows x64 · .NET Framework 4.8 · Edge WebView2. Windows may show an unknown publisher warning. The first download has no Windows publisher signature. Check its SHA-256 against the release. Future automatic updates require a Karambid signature and a matching installer hash.
 
-GitHub’s automatic source archives contain only this page.
+This repository contains the Windows releases and the [public sales updater](.github/workflows/sales.yml). It checks CS2 and Rust sales from Skinport every 20 minutes when GitHub Actions runs on schedule. Provider data can be older. The updater handles public prices and volumes only.
 
 Independent project. Not affiliated with Valve.

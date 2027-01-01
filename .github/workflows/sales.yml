@@ -1,7 +1,8 @@
 name: Public sales
+run-name: Public sales · ${{ github.event_name == 'schedule' && 'Scheduled' || (inputs.check_only && 'Coverage check' || 'Manual refresh') }}
 on:
   schedule:
-    - cron: '13,33,53 * * * *'
+    - cron: '17,37,57 * * * *'
   workflow_dispatch:
     inputs:
       check_only:
@@ -21,6 +22,7 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           persist-credentials: false
-      - run: node .github/sales.mjs
+      - name: Check both markets and publish eligible snapshots
+        run: node .github/sales.mjs
         env:
-          CHECK_ONLY: ${{ inputs.check_only || false }}
+          CHECK_ONLY: ${{ github.event_name == 'schedule' && 'false' || inputs.check_only }}
